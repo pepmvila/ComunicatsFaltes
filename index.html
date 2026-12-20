@@ -667,7 +667,9 @@ async function expedientPdf(s,fs){if(state.busy)return;const win=window.open('',
 const pc=periodCounts(fs);const sl=n=>(state.slots.find(x=>x.name===n)||{}).label||'';
 const report={title:'Expedient de '+firstLastName(s.name),period:tgOf(s)+' · fins al '+dayCat(state.today||isoToday()),filters:avisCodes(s.id).map(avisLabel).join(' · '),headers:['Període','Lleus','Faltes','Total'],rows:pc.map(p=>[p.l,p.lleu,p.falta,p.total]),
  detail:fs.map(f=>({date:f.date,slot:sl(f.slot),student:f.student,group:f.group,type:f.type==='Lleu'?'Lleu':'Falta',teacher:f.teacher,reasons:f.reasons.join(' · ')||'Altres',facts:f.facts}))};
-try{const d=await call('consultaReport',state.token,report);Consulta.openPdf(win,d)}catch(e){if(win)win.close();isAuthErr(e.message)?authFail(e.message):toast(e.message)}finally{setBusy(false);loading(false)}}
+try{const d=await call('consultaReport',state.token,report);Consulta.openPdf(win,Object.assign({},d,{name:expedientName(s.name)}))}catch(e){if(win)win.close();isAuthErr(e.message)?authFail(e.message):toast(e.message)}finally{setBusy(false);loading(false)}}
+/** Nom del PDF de l'expedient: Expedient_CognomsNom, sense accents ni espais (com els comunicats). «Blanco Robles, Mayte» → Expedient_BlancoRoblesMayte.pdf */
+function expedientName(name){const p=String(name||'').split(','),o=p.length>=2?p[0]+' '+p.slice(1).join(' '):String(name||'');const w=o.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[·'’`-]/g,' ').replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(Boolean).map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join('');return 'Expedient_'+(w||'Alumne')+'.pdf'}
 
 async function setAvis(id,code,on){if(state.busy)return;setBusy(true);loading(on?'Desant l\'avís…':'Traient l\'avís…');
 try{const r=await call('setWarning',state.token,id,code,on);state.warnings=r.current||{};if(state.all)state.all.warnings=r;Exp.render();toast(on?avisLabel(code)+': posat.':avisLabel(code)+': tret.')}
