@@ -298,11 +298,20 @@ tr.expand td{background:#fbfdfc;padding:12px 14px 16px 34px}
 .av-sortides{--av:#e67700;--avbg:#fff2e0}
 .av-senseSortides{--av:#6a1b9a;--avbg:#f4e9f8}
 .av{background:var(--avbg)!important;box-shadow:inset 5px 0 0 var(--av)}
-tr.row.av td{background:var(--avbg)!important}tr.row.av td:first-child{box-shadow:inset 5px 0 0 var(--av)}
+tr.row.av td{background:var(--avbg)!important}
+.avm-expulsio-senseSortides,tr.row.avm-expulsio-senseSortides{background:linear-gradient(90deg,#c62828 0.0% 50.0%,#6a1b9a 50.0% 100.0%) left bottom/100% 4px no-repeat,linear-gradient(90deg,#fdecea 0.0% 50.0%,#f4e9f8 50.0% 100.0%)!important}
+.avm-expulsio-sortides,tr.row.avm-expulsio-sortides{background:linear-gradient(90deg,#c62828 0.0% 50.0%,#e67700 50.0% 100.0%) left bottom/100% 4px no-repeat,linear-gradient(90deg,#fdecea 0.0% 50.0%,#fff2e0 50.0% 100.0%)!important}
+.avm-senseSortides-sortides,tr.row.avm-senseSortides-sortides{background:linear-gradient(90deg,#6a1b9a 0.0% 50.0%,#e67700 50.0% 100.0%) left bottom/100% 4px no-repeat,linear-gradient(90deg,#f4e9f8 0.0% 50.0%,#fff2e0 50.0% 100.0%)!important}
+.avm-expulsio-senseSortides-sortides,tr.row.avm-expulsio-senseSortides-sortides{background:linear-gradient(90deg,#c62828 0.0% 33.33%,#6a1b9a 33.33% 66.67%,#e67700 66.67% 100.0%) left bottom/100% 4px no-repeat,linear-gradient(90deg,#fdecea 0.0% 33.33%,#f4e9f8 33.33% 66.67%,#fff2e0 66.67% 100.0%)!important}
+tr.row.avm td{background:transparent!important}
+tr.row.av td:first-child{box-shadow:inset 5px 0 0 var(--av)}
 .av-chip{display:inline-block;background:var(--av);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.3px;padding:2px 8px;border-radius:10px;white-space:nowrap;vertical-align:middle;margin-left:6px}
 .xfilters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 12px}
 .xfilters select,.xfilters input[type=search]{width:auto;min-width:180px;padding:10px 12px;font-size:14.5px}.xfilters input[type=search]{min-width:240px;flex:1}
 .slist.xlist{max-height:none;overflow:visible}
+.sgb{display:flex;align-items:center;gap:8px;width:100%;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;font-size:13px;padding:10px 12px}
+.sgb .caret{transition:transform .15s;width:12px}.sgb.open .caret{transform:rotate(90deg)}.sgb .gname{font-size:14px}.sgb .gcnt{margin-left:auto;font-weight:500;letter-spacing:0;color:var(--muted);font-size:12px}.sgb .gcnt b{color:#9b2929}
+.sgb:hover{background:var(--brand-100)}
 .srow{border-bottom:1px solid #edf3f1;background:#fff;scroll-margin-top:44px}.srow:last-child{border-bottom:0}
 .shead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 12px 0 0}
 .sname{flex:1 1 260px;display:flex;align-items:center;gap:8px;border:0;background:none;text-align:left;padding:10px 12px;font-size:14.5px;color:var(--ink);min-width:0}
@@ -315,7 +324,7 @@ tr.row.av td{background:var(--avbg)!important}tr.row.av td:first-child{box-shado
 .sbody{padding:4px 16px 16px 34px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:var(--muted);align-items:center}
 @media(max-width:900px){.two-col{grid-template-columns:1fr}}
-@media(max-width:560px){.sbody{padding:4px 12px 14px}.av-mini{padding:0 12px 10px}.xfilters select,.xfilters input[type=search]{min-width:0;flex:1 1 100%}.menu-btn{min-width:0;width:100%}.mainnav{flex:1}.periods{grid-template-columns:repeat(2,minmax(0,1fr))}.av-buttons{grid-template-columns:1fr}}
+@media(max-width:560px){.sgb{flex-wrap:wrap}.sgb .gcnt{flex-basis:100%;margin-left:20px}.sbody{padding:4px 12px 14px}.av-mini{padding:0 12px 10px}.xfilters select,.xfilters input[type=search]{min-width:0;flex:1 1 100%}.menu-btn{min-width:0;width:100%}.mainnav{flex:1}.periods{grid-template-columns:repeat(2,minmax(0,1fr))}.av-buttons{grid-template-columns:1fr}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="towers" viewBox="0 0 502 283"><path fill-rule="evenodd" d="M482,18 479,14 467,14 461,10 457,10 451,4 444,3 312,4 303,6 298,9 296,18 291,21 291,26 294,31 294,96 292,98 275,101 206,101 203,98 202,89 203,76 201,55 203,25 197,18 192,19 175,13 170,8 17,7 12,18 7,21 9,25 9,125 6,131 4,150 4,209 9,243 15,250 32,255 37,260 42,261 51,267 58,268 69,275 75,274 82,277 85,271 92,267 95,254 95,116 93,108 95,100 94,45 96,43 147,44 149,46 150,115 153,125 154,171 156,177 155,192 157,209 160,217 163,247 168,254 176,255 188,261 190,264 197,263 203,267 207,260 216,253 217,192 216,180 210,177 207,170 207,139 209,137 289,137 291,139 291,231 298,237 315,242 317,245 325,245 328,249 330,249 335,241 342,237 347,195 347,42 349,40 427,40 429,42 429,81 432,94 435,170 440,209 442,212 443,241 447,247 454,251 460,251 463,254 467,254 471,258 484,260 490,251 494,251 497,232 495,225 495,208 489,183 488,142 485,116 485,94 482,74Z"/></symbol></svg>
 <div id="loginView" class="login"><div class="panel"><div class="login-logo" role="img" aria-label="Som Mestres"><svg class="towers" aria-hidden="true"><use href="#towers"/></svg><span class="wordmark"></span></div><h1>Gestió de <em>faltes</em></h1><p class="muted">Accés del personal del centre</p><div id="loginError" class="banner error hidden"></div><form id="loginForm"><div class="field"><label for="email">Correu del centre</label><input id="email" type="email" autocomplete="username" required placeholder="nom@xtec.cat"></div><div class="field"><label for="pin">PIN personal</label><div class="pin-wrap"><input id="pin" type="password" minlength="4" maxlength="20" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="button" class="pin-eye" aria-pressed="false" aria-label="Mostra el PIN" title="Mostra el PIN"><svg class="on" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div></div><button id="loginBtn" class="btn" style="width:100%">Entrar</button></form></div></div>
@@ -333,7 +342,7 @@ tr.row.av td{background:var(--avbg)!important}tr.row.av td:first-child{box-shado
 </div>
 <div id="viewMeves" class="view view-narrow hidden"><section class="panel" id="recentPanel"><div class="line panel-head"><h2>Les meves <em>faltes</em></h2><span class="muted small">Darrers 30 dies</span></div><div id="recentList"><div class="empty">Carregant…</div></div></section></div>
 <div id="viewExpedient" class="view hidden"><section class="panel"><div class="line" style="flex-wrap:wrap;gap:8px"><h2 style="margin:0">Expedient <em>i avisos</em></h2><div class="legend"><span class="av-chip av-expulsio" style="margin:0">AVÍS EXPULSIÓ</span><span class="av-chip av-sortides" style="margin:0">AVÍS SORTIDES</span><span class="av-chip av-senseSortides" style="margin:0">SENSE SORTIDES</span></div></div>
-<p class="helper">Clica un alumne per veure'n les faltes i posar-li, canviar-li o treure-li un avís.</p>
+<p class="helper">Clica una classe per desplegar-la i un alumne per veure'n les faltes. Cada avís es posa o es treu clicant el seu botó, i un alumne en pot tenir més d'un.</p>
 <div class="xfilters"><select id="xGroup" aria-label="Grup"></select><input id="xSearch" type="search" placeholder="Cerca un alumne…" autocomplete="off"><label class="chk"><input type="checkbox" id="xOnly">Només amb faltes</label><label class="chk"><input type="checkbox" id="xOnlyAv">Només amb avís</label></div>
 <div id="xList" class="slist xlist"></div></section></div>
 <div id="viewConsulta" class="view hidden">
@@ -525,14 +534,17 @@ document.querySelectorAll('.pin-eye').forEach(b=>b.onclick=()=>{const inp=b.prev
 // ===== DADES COMPARTIDES, AVISOS I MENÚ =====
 window.APP=state;            // la consulta hi accedeix (token, totes les faltes, avisos)
 state.all=null;              // totes les faltes (consultaData): es carreguen el primer cop que es necessiten
-state.warnings={};           // avís actual de cada alumne: {id:{code,date,teacher}}
-state.warningTypes=[{code:'expulsio',label:'Avís d’expulsió'},{code:'sortides',label:'Avís de pèrdua de sortides'},{code:'senseSortides',label:'Ha perdut el dret a sortides'}];
+state.warnings={};           // avisos actuals de cada alumne: {id:{codes:[...], since:{code:{date,teacher}}}}
+state.warningTypes=[{code:'expulsio',label:'Avís d’expulsió'},{code:'senseSortides',label:'Ha perdut el dret a sortides'},{code:'sortides',label:'Avís de pèrdua de sortides'}];
 const AV_SHORT={expulsio:'AVÍS EXPULSIÓ',sortides:'AVÍS SORTIDES',senseSortides:'SENSE SORTIDES'};
 const isAuthErr=m=>/sessió caducada|cal iniciar sessió|crear el teu pin/i.test(m);
 function authFail(msg){showLogin();toast(msg)}
-const avisOf=id=>(state.warnings[id]||{}).code||'';
-const avisCls=id=>avisOf(id)?'av av-'+avisOf(id):'';
-const avisChip=id=>avisOf(id)?`<span class="av-chip av-${avisOf(id)}" title="${html(avisLabel(avisOf(id)))}">${AV_SHORT[avisOf(id)]}</span>`:'';
+// Un alumne pot tenir diversos avisos alhora. El color de la targeta és el del més greu (el primer de la llista).
+const avisCodes=id=>(state.warnings[id]||{}).codes||[];
+const avisOf=id=>avisCodes(id)[0]||'';
+// Amb més d'un avís, la targeta es parteix en franges verticals, una per avís (classe avm-codi1-codi2...).
+const avisCls=id=>{const c=avisCodes(id);return !c.length?'':'av av-'+c[0]+(c.length>1?' avm avm-'+c.join('-'):'')};
+const avisChip=id=>avisCodes(id).map(c=>`<span class="av-chip av-${c}" title="${html(avisLabel(c))}">${AV_SHORT[c]}</span>`).join('');
 const avisLabel=code=>(state.warningTypes.find(w=>w.code===code)||{}).label||'';
 const firstLastName=n=>{const p=String(n||'').split(',');return p.length>=2?(p.slice(1).join(',').trim()+' '+p[0].trim()).trim():String(n||'')};
 
@@ -576,28 +588,33 @@ const studentFaults=id=>(state.all?.faults||[]).filter(f=>f.studentId===id).sort
 // ===== EXPEDIENT I AVISOS =====
 // Una sola llista d'alumnes (per classe i ordre alfabètic). En clicar-ne un, es desplega cap avall amb el resum,
 // les faltes i l'historial d'avisos; al costat del nom hi ha els tres botons d'avís.
-const Exp={sel:'',
+const Exp={sel:'',openGroups:new Set(),
  counts(){const c={};(state.all?.faults||[]).forEach(f=>{c[f.studentId]=(c[f.studentId]||0)+1});return c},
  render(){const gs=[...new Set(state.students.map(tgOf))].filter(Boolean).sort(classSort),cur=$('xGroup').value;
   if($('xGroup').options.length!==gs.length+1)$('xGroup').innerHTML='<option value="">Tots els grups</option>'+gs.map(g=>`<option>${html(g)}</option>`).join('');$('xGroup').value=gs.includes(cur)?cur:'';
   const q=norm($('xSearch').value),g=$('xGroup').value,onlyF=$('xOnly').checked,onlyA=$('xOnlyAv').checked,cnt=this.counts();
   const list=state.students.filter(s=>(!g||tgOf(s)===g)&&(!q||norm(s.name+' '+firstLastName(s.name)+' '+tgOf(s)).includes(q))&&(!onlyF||cnt[s.id])&&(!onlyA||avisOf(s.id)))
    .sort((a,b)=>classSort(tgOf(a),tgOf(b))||a.name.localeCompare(b.name,'ca'));
-  let out='',last='';for(const s of list.slice(0,700)){const t=tgOf(s);if(t!==last){out+=`<div class="sg">${html(t)}</div>`;last=t}out+=this.row(s,cnt[s.id]||0)}
+  // Les classes comencen tancades. S'obren clicant-les, o soles si es cerca, si es tria un grup o si hi ha l'alumne obert.
+  const auto=!!(q||g),by=new Map();list.forEach(s=>{const t=tgOf(s);if(!by.has(t))by.set(t,[]);by.get(t).push(s)});
+  let out='';for(const [t,ss] of by){const open=auto||this.openGroups.has(t)||ss.some(s=>s.id===this.sel);const nAv=ss.filter(s=>avisOf(s.id)).length,nF=ss.filter(s=>cnt[s.id]).length;
+   out+=`<button type="button" class="sg sgb ${open?'open':''}" data-g="${html(t)}"><span class="caret">▸</span><span class="gname">${html(t)}</span><span class="gcnt">${ss.length} ${ss.length===1?'alumne':'alumnes'}${nF?' · '+nF+' amb faltes':''}${nAv?` · <b>${nAv} amb avís</b>`:''}</span></button>`;
+   if(open)out+=ss.map(s=>this.row(s,cnt[s.id]||0)).join('')}
   $('xList').innerHTML=out||'<div class="empty">Cap alumne coincideix.</div>';
+  $('xList').querySelectorAll('.sgb').forEach(b=>b.onclick=()=>{const t=b.dataset.g;if(auto&&!this.openGroups.has(t)){this.openGroups.add(t)}this.openGroups.has(t)?this.openGroups.delete(t):this.openGroups.add(t);if(!this.openGroups.has(t)&&this.sel&&tgOf(state.students.find(x=>x.id===this.sel)||{})===t)this.sel='';this.render()});
   $('xList').querySelectorAll('.sname').forEach(b=>b.onclick=()=>{const id=b.dataset.id;this.sel=this.sel===id?'':id;this.render();if(this.sel){const el=$('xList').querySelector(`.srow[data-id="${CSS.escape(id)}"]`);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}});
-  $('xList').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const id=b.closest('.srow').dataset.id;const w=b.dataset.w;setAvis(id,avisOf(id)===w?'':w)});
+  $('xList').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const id=b.closest('.srow').dataset.id,w=b.dataset.w;setAvis(id,w,!avisCodes(id).includes(w))});
   const open=this.sel&&$('xList').querySelector('.srow.open');if(open)this.bindBody(open)},
  row(s,n){const open=this.sel===s.id,av=avisOf(s.id);
-  const btns=open?`<div class="av-mini">${state.warningTypes.map(w=>`<button type="button" class="av-btn sm av-${w.code} ${av===w.code?'on':''}" data-w="${w.code}" title="${av===w.code?'Clica per treure l\'avís':'Posa aquest avís'}">${html(w.label)}</button>`).join('')}</div>`:'';
+  const cs=avisCodes(s.id),btns=open?`<div class="av-mini">${state.warningTypes.map(w=>`<button type="button" class="av-btn sm av-${w.code} ${cs.includes(w.code)?'on':''}" data-w="${w.code}" aria-pressed="${cs.includes(w.code)}" title="${cs.includes(w.code)?'Actiu. Clica per treure\'l':'Clica per posar-lo'}">${cs.includes(w.code)?'✓ ':''}${html(w.label)}</button>`).join('')}</div>`:'';
   return `<div class="srow ${avisCls(s.id)} ${open?'open':''}" data-id="${html(s.id)}"><div class="shead"><button type="button" class="sname" data-id="${html(s.id)}"><span class="caret">▸</span><span class="nm">${html(s.name)}</span>${avisChip(s.id)}<span class="cnt">${n?n+(n===1?' falta':' faltes'):''}</span></button>${btns}</div>${open?`<div class="sbody">${this.body(s)}</div>`:''}</div>`},
  body(s){const id=s.id,fs=studentFaults(id),g=groupOf(s),av=avisOf(id),canDoc=f=>f.hasPdf&&(f.teacherEmail===state.email||state.all.canSend);
   const sl=n=>(state.slots.find(x=>x.name===n)||{}).label||n;const hist=(state.all?.warnings?.log||[]).filter(h=>h.studentId===id).slice().reverse();
-  return `<div class="muted small">${html(tgOf(s))}${g&&g.tutor?' · Tutor/a: '+html(g.tutor):''}${g&&g.mentor?' · Mentor/a: '+html(g.mentor):''}${av?` · <b>${html(avisLabel(av))}</b> des del ${html(dayCat(state.warnings[id].date))} (${html(firstLastName(state.warnings[id].teacher))})`:''}</div>
+  return `<div class="muted small">${html(tgOf(s))}${g&&g.tutor?' · Tutor/a: '+html(g.tutor):''}${g&&g.mentor?' · Mentor/a: '+html(g.mentor):''}</div>${avisCodes(id).map(c=>{const x=(state.warnings[id].since||{})[c]||{};return `<div class="small" style="margin-top:3px"><span class="av-chip av-${c}" style="margin:0 6px 0 0">${AV_SHORT[c]}</span>${html(avisLabel(c))}${x.date?' des del '+html(dayCat(x.date)):''}${x.teacher?' ('+html(firstLastName(x.teacher))+')':''}</div>`}).join('')}
   ${periodsHtml(periodCounts(fs))}
   <div class="report-actions" style="margin-bottom:12px"><button type="button" class="btn tiny" data-act="new">✏️ Posar-li una falta</button><button type="button" class="btn outline tiny" data-act="pdf" ${fs.length?'':'disabled'}>📄 PDF de l'expedient</button></div>
   <div class="flist">${fs.length?fs.map(f=>`<div class="fitem full" style="--cc:${courseColor(f.group)}"><div class="top">${typeChip(f.type)}<span class="who">${html(dayCat(f.date))}</span><span class="muted">${f.slot?html(sl(f.slot))+' · ':''}${html(firstLastName(f.teacher))}</span>${canDoc(f)?`<button type="button" class="btn outline tiny" data-pdf="${html(f.id)}" style="margin-left:auto">📄 Document</button>`:''}</div><div class="facts"><b>${html(f.reasons.join(' · ')||'Altres')}.</b> ${html(f.facts)}</div></div>`).join(''):'<div class="empty">Aquest alumne no té cap falta.</div>'}</div>
-  ${hist.length?`<h4 style="margin:14px 0 4px">Historial d'avisos</h4><ul class="hist">${hist.map(h=>`<li>${html(dayCat(h.date))} · <b>${html(h.label)}</b> · ${html(firstLastName(h.teacher))}</li>`).join('')}</ul>`:''}`},
+  ${hist.length?`<h4 style="margin:14px 0 4px">Historial d'avisos</h4><ul class="hist">${hist.map(h=>`<li>${html(dayCat(h.date))} · ${h.action==='Tret'?'Tret':'Posat'}: <b>${html(h.label)}</b> · ${html(firstLastName(h.teacher))}</li>`).join('')}</ul>`:''}`},
  bindBody(el){const id=el.dataset.id,s=state.students.find(x=>x.id===id);if(!s)return;
   el.querySelector('[data-act="new"]').onclick=()=>{go('falta',true).then(()=>{chooseStudent(id);window.scrollTo({top:0,behavior:'smooth'})})};
   el.querySelector('[data-act="pdf"]').onclick=()=>expedientPdf(s,studentFaults(id));
@@ -607,12 +624,12 @@ async function openFaultPdf(id){if(state.busy)return;const win=window.open('','_
 try{const d=await call('faultPdf',state.token,id);Consulta.openPdf(win,d)}catch(e){if(win)win.close();isAuthErr(e.message)?authFail(e.message):toast(e.message)}finally{setBusy(false);loading(false)}}
 async function expedientPdf(s,fs){if(state.busy)return;const win=window.open('','_blank');if(win)win.document.write('<p style="font-family:sans-serif;padding:20px">Generant el PDF…</p>');setBusy(true);loading('Generant el PDF…');
 const pc=periodCounts(fs);const sl=n=>(state.slots.find(x=>x.name===n)||{}).label||'';
-const report={title:'Expedient de '+firstLastName(s.name),period:tgOf(s)+' · fins al '+dayCat(state.today||isoToday()),filters:avisOf(s.id)?avisLabel(avisOf(s.id)):'',headers:['Període','Lleus','Faltes','Total'],rows:pc.map(p=>[p.l,p.lleu,p.falta,p.total]),
+const report={title:'Expedient de '+firstLastName(s.name),period:tgOf(s)+' · fins al '+dayCat(state.today||isoToday()),filters:avisCodes(s.id).map(avisLabel).join(' · '),headers:['Període','Lleus','Faltes','Total'],rows:pc.map(p=>[p.l,p.lleu,p.falta,p.total]),
  detail:fs.map(f=>({date:f.date,slot:sl(f.slot),student:f.student,group:f.group,type:f.type==='Lleu'?'Lleu':'Falta',teacher:f.teacher,reasons:f.reasons.join(' · ')||'Altres',facts:f.facts}))};
 try{const d=await call('consultaReport',state.token,report);Consulta.openPdf(win,d)}catch(e){if(win)win.close();isAuthErr(e.message)?authFail(e.message):toast(e.message)}finally{setBusy(false);loading(false)}}
 
-async function setAvis(id,code){if(state.busy)return;setBusy(true);loading(code?'Desant l\'avís…':'Traient l\'avís…');
-try{const r=await call('setWarning',state.token,id,code);state.warnings=r.current||{};if(state.all)state.all.warnings=r;Exp.render();toast(code?avisLabel(code)+' desat.':'Avís retirat.')}
+async function setAvis(id,code,on){if(state.busy)return;setBusy(true);loading(on?'Desant l\'avís…':'Traient l\'avís…');
+try{const r=await call('setWarning',state.token,id,code,on);state.warnings=r.current||{};if(state.all)state.all.warnings=r;Exp.render();toast(on?avisLabel(code)+': posat.':avisLabel(code)+': tret.')}
 catch(e){isAuthErr(e.message)?authFail(e.message):toast(e.message)}finally{setBusy(false);loading(false)}}
 
 // ===== CONSULTA GENERAL (mòdul propi: les seves variables no es barregen amb les de la resta de la pàgina) =====
