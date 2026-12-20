@@ -299,16 +299,37 @@ tr.expand td{background:#fbfdfc;padding:12px 14px 16px 34px}
 .av-senseSortides{--av:#6a1b9a;--avbg:#f4e9f8}
 .av{background:var(--avbg)!important;box-shadow:inset 5px 0 0 var(--av)}
 tr.row.av td{background:var(--avbg)!important}
-.avm-expulsio-senseSortides,tr.row.avm-expulsio-senseSortides{background:linear-gradient(90deg,#c62828 0.0% 50.0%,#6a1b9a 50.0% 100.0%) left bottom/100% 4px no-repeat,linear-gradient(90deg,#fdecea 0.0% 50.0%,#f4e9f8 50.0% 100.0%)!important}
-.avm-expulsio-sortides,tr.row.avm-expulsio-sortides{background:linear-gradient(90deg,#c62828 0.0% 50.0%,#e67700 50.0% 100.0%) left bottom/100% 4px no-repeat,linear-gradient(90deg,#fdecea 0.0% 50.0%,#fff2e0 50.0% 100.0%)!important}
-.avm-senseSortides-sortides,tr.row.avm-senseSortides-sortides{background:linear-gradient(90deg,#6a1b9a 0.0% 50.0%,#e67700 50.0% 100.0%) left bottom/100% 4px no-repeat,linear-gradient(90deg,#f4e9f8 0.0% 50.0%,#fff2e0 50.0% 100.0%)!important}
-.avm-expulsio-senseSortides-sortides,tr.row.avm-expulsio-senseSortides-sortides{background:linear-gradient(90deg,#c62828 0.0% 33.33%,#6a1b9a 33.33% 66.67%,#e67700 66.67% 100.0%) left bottom/100% 4px no-repeat,linear-gradient(90deg,#fdecea 0.0% 33.33%,#f4e9f8 33.33% 66.67%,#fff2e0 66.67% 100.0%)!important}
+.avm-expulsio-senseSortides,tr.row.avm-expulsio-senseSortides{background:repeating-linear-gradient(135deg,#c62828 0px 26px,#6a1b9a 26px 52px) left bottom/100% 5px no-repeat,repeating-linear-gradient(135deg,#f9d9d6 0px 26px,#ead8f3 26px 52px)!important}
+.avm-expulsio-sortides,tr.row.avm-expulsio-sortides{background:repeating-linear-gradient(135deg,#c62828 0px 26px,#e67700 26px 52px) left bottom/100% 5px no-repeat,repeating-linear-gradient(135deg,#f9d9d6 0px 26px,#ffe6c7 26px 52px)!important}
+.avm-senseSortides-sortides,tr.row.avm-senseSortides-sortides{background:repeating-linear-gradient(135deg,#6a1b9a 0px 26px,#e67700 26px 52px) left bottom/100% 5px no-repeat,repeating-linear-gradient(135deg,#ead8f3 0px 26px,#ffe6c7 26px 52px)!important}
+.avm-expulsio-senseSortides-sortides,tr.row.avm-expulsio-senseSortides-sortides{background:repeating-linear-gradient(135deg,#c62828 0px 26px,#6a1b9a 26px 52px,#e67700 52px 78px) left bottom/100% 5px no-repeat,repeating-linear-gradient(135deg,#f9d9d6 0px 26px,#ead8f3 26px 52px,#ffe6c7 52px 78px)!important}
 tr.row.avm td{background:transparent!important}
 tr.row.av td:first-child{box-shadow:inset 5px 0 0 var(--av)}
 .av-chip{display:inline-block;background:var(--av);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.3px;padding:2px 8px;border-radius:10px;white-space:nowrap;vertical-align:middle;margin-left:6px}
 .xfilters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 12px}
 .xfilters select,.xfilters input[type=search]{width:auto;min-width:180px;padding:10px 12px;font-size:14.5px}.xfilters input[type=search]{min-width:240px;flex:1}
 .slist.xlist{max-height:none;overflow:visible}
+.lvlgrid{display:grid;gap:16px;margin-top:6px}
+.lvl{border:1px solid var(--line);border-top:5px solid var(--lc);border-radius:16px;background:#fff;padding:16px 18px 18px;box-shadow:0 2px 10px rgba(16,60,50,.05)}
+.lvh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lvname{font-size:20px;font-weight:800;color:var(--lc);letter-spacing:-.2px}
+.lvsum{color:var(--muted);font-size:14px}
+.avpill{background:#fdecea;color:#b42323;font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:999px}
+.gtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1.5px solid color-mix(in srgb,var(--lc) 30%,#fff);background:color-mix(in srgb,var(--lc) 7%,#fff);border-radius:14px;padding:14px 16px;cursor:pointer;font:inherit;color:var(--ink);transition:transform .12s,box-shadow .12s,background .12s}
+.gt:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(16,60,50,.10);background:color-mix(in srgb,var(--lc) 13%,#fff)}
+.gt.on{background:var(--lc);border-color:var(--lc);color:#fff}
+.gtl{font-size:26px;font-weight:800;line-height:1.1;color:var(--lc);margin-bottom:4px}
+.gt.on .gtl{color:#fff}
+.gts{font-size:13.5px;color:var(--muted)}.gt.on .gts{color:rgba(255,255,255,.9)}
+.gtav{margin-top:6px;background:#c62828;color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.glist{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.glh{display:flex;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--lc) 10%,#fff);color:var(--lc);font-weight:800;font-size:15px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.gclose{border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 11px;font:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.sgflat{display:flex;justify-content:space-between;gap:10px;border-left:5px solid var(--lc);font-size:14px!important;letter-spacing:0!important;padding:10px 14px!important;color:var(--lc)!important;background:color-mix(in srgb,var(--lc) 8%,#fff)!important}
+.sgflat span{font-weight:500;color:var(--muted);font-size:13px}
+.srow .sname{font-size:15px}
+@media(min-width:561px){.srow .sname{flex-shrink:0;min-width:230px}}
 .sgb{display:flex;align-items:center;gap:8px;width:100%;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;font-size:13px;padding:10px 12px}
 .sgb .caret{transition:transform .15s;width:12px}.sgb.open .caret{transform:rotate(90deg)}.sgb .gname{font-size:14px}.sgb .gcnt{margin-left:auto;font-weight:500;letter-spacing:0;color:var(--muted);font-size:12px}.sgb .gcnt b{color:#9b2929}
 .sgb:hover{background:var(--brand-100)}
@@ -324,7 +345,7 @@ tr.row.av td:first-child{box-shadow:inset 5px 0 0 var(--av)}
 .sbody{padding:4px 16px 16px 34px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:var(--muted);align-items:center}
 @media(max-width:900px){.two-col{grid-template-columns:1fr}}
-@media(max-width:560px){.sgb{flex-wrap:wrap}.sgb .gcnt{flex-basis:100%;margin-left:20px}.sbody{padding:4px 12px 14px}.av-mini{padding:0 12px 10px}.xfilters select,.xfilters input[type=search]{min-width:0;flex:1 1 100%}.menu-btn{min-width:0;width:100%}.mainnav{flex:1}.periods{grid-template-columns:repeat(2,minmax(0,1fr))}.av-buttons{grid-template-columns:1fr}}
+@media(max-width:560px){.gtiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lvl{padding:14px 12px 14px}.gt{padding:12px}.gtl{font-size:22px}.sgflat{flex-wrap:wrap}.sbody{padding:4px 12px 14px}.av-mini{padding:0 12px 10px}.xfilters select,.xfilters input[type=search]{min-width:0;flex:1 1 100%}.menu-btn{min-width:0;width:100%}.mainnav{flex:1}.periods{grid-template-columns:repeat(2,minmax(0,1fr))}.av-buttons{grid-template-columns:1fr}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="towers" viewBox="0 0 502 283"><path fill-rule="evenodd" d="M482,18 479,14 467,14 461,10 457,10 451,4 444,3 312,4 303,6 298,9 296,18 291,21 291,26 294,31 294,96 292,98 275,101 206,101 203,98 202,89 203,76 201,55 203,25 197,18 192,19 175,13 170,8 17,7 12,18 7,21 9,25 9,125 6,131 4,150 4,209 9,243 15,250 32,255 37,260 42,261 51,267 58,268 69,275 75,274 82,277 85,271 92,267 95,254 95,116 93,108 95,100 94,45 96,43 147,44 149,46 150,115 153,125 154,171 156,177 155,192 157,209 160,217 163,247 168,254 176,255 188,261 190,264 197,263 203,267 207,260 216,253 217,192 216,180 210,177 207,170 207,139 209,137 289,137 291,139 291,231 298,237 315,242 317,245 325,245 328,249 330,249 335,241 342,237 347,195 347,42 349,40 427,40 429,42 429,81 432,94 435,170 440,209 442,212 443,241 447,247 454,251 460,251 463,254 467,254 471,258 484,260 490,251 494,251 497,232 495,225 495,208 489,183 488,142 485,116 485,94 482,74Z"/></symbol></svg>
 <div id="loginView" class="login"><div class="panel"><div class="login-logo" role="img" aria-label="Som Mestres"><svg class="towers" aria-hidden="true"><use href="#towers"/></svg><span class="wordmark"></span></div><h1>Gestió de <em>faltes</em></h1><p class="muted">Accés del personal del centre</p><div id="loginError" class="banner error hidden"></div><form id="loginForm"><div class="field"><label for="email">Correu del centre</label><input id="email" type="email" autocomplete="username" required placeholder="nom@xtec.cat"></div><div class="field"><label for="pin">PIN personal</label><div class="pin-wrap"><input id="pin" type="password" minlength="4" maxlength="20" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="button" class="pin-eye" aria-pressed="false" aria-label="Mostra el PIN" title="Mostra el PIN"><svg class="on" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div></div><button id="loginBtn" class="btn" style="width:100%">Entrar</button></form></div></div>
@@ -342,7 +363,7 @@ tr.row.av td:first-child{box-shadow:inset 5px 0 0 var(--av)}
 </div>
 <div id="viewMeves" class="view view-narrow hidden"><section class="panel" id="recentPanel"><div class="line panel-head"><h2>Les meves <em>faltes</em></h2><span class="muted small">Darrers 30 dies</span></div><div id="recentList"><div class="empty">Carregant…</div></div></section></div>
 <div id="viewExpedient" class="view hidden"><section class="panel"><div class="line" style="flex-wrap:wrap;gap:8px"><h2 style="margin:0">Expedient <em>i avisos</em></h2><div class="legend"><span class="av-chip av-expulsio" style="margin:0">AVÍS EXPULSIÓ</span><span class="av-chip av-sortides" style="margin:0">AVÍS SORTIDES</span><span class="av-chip av-senseSortides" style="margin:0">SENSE SORTIDES</span></div></div>
-<p class="helper">Clica una classe per desplegar-la i un alumne per veure'n les faltes. Cada avís es posa o es treu clicant el seu botó, i un alumne en pot tenir més d'un.</p>
+<p class="helper">Tria un grup per veure'n els alumnes, o cerca directament un nom. Clica un alumne per veure'n les faltes. Cada avís es posa o es treu clicant el seu botó, i un alumne en pot tenir més d'un.</p>
 <div class="xfilters"><select id="xGroup" aria-label="Grup"></select><input id="xSearch" type="search" placeholder="Cerca un alumne…" autocomplete="off"><label class="chk"><input type="checkbox" id="xOnly">Només amb faltes</label><label class="chk"><input type="checkbox" id="xOnlyAv">Només amb avís</label></div>
 <div id="xList" class="slist xlist"></div></section></div>
 <div id="viewConsulta" class="view hidden">
@@ -542,7 +563,7 @@ function authFail(msg){showLogin();toast(msg)}
 // Un alumne pot tenir diversos avisos alhora. El color de la targeta és el del més greu (el primer de la llista).
 const avisCodes=id=>(state.warnings[id]||{}).codes||[];
 const avisOf=id=>avisCodes(id)[0]||'';
-// Amb més d'un avís, la targeta es parteix en franges verticals, una per avís (classe avm-codi1-codi2...).
+// Amb més d'un avís, la targeta es pinta amb ratlles diagonals alternes, una per avís (classe avm-codi1-codi2...).
 const avisCls=id=>{const c=avisCodes(id);return !c.length?'':'av av-'+c[0]+(c.length>1?' avm avm-'+c.join('-'):'')};
 const avisChip=id=>avisCodes(id).map(c=>`<span class="av-chip av-${c}" title="${html(avisLabel(c))}">${AV_SHORT[c]}</span>`).join('');
 const avisLabel=code=>(state.warningTypes.find(w=>w.code===code)||{}).label||'';
@@ -588,20 +609,35 @@ const studentFaults=id=>(state.all?.faults||[]).filter(f=>f.studentId===id).sort
 // ===== EXPEDIENT I AVISOS =====
 // Una sola llista d'alumnes (per classe i ordre alfabètic). En clicar-ne un, es desplega cap avall amb el resum,
 // les faltes i l'historial d'avisos; al costat del nom hi ha els tres botons d'avís.
-const Exp={sel:'',openGroups:new Set(),
+const Exp={sel:'',openGroup:'',
  counts(){const c={};(state.all?.faults||[]).forEach(f=>{c[f.studentId]=(c[f.studentId]||0)+1});return c},
  render(){const gs=[...new Set(state.students.map(tgOf))].filter(Boolean).sort(classSort),cur=$('xGroup').value;
   if($('xGroup').options.length!==gs.length+1)$('xGroup').innerHTML='<option value="">Tots els grups</option>'+gs.map(g=>`<option>${html(g)}</option>`).join('');$('xGroup').value=gs.includes(cur)?cur:'';
   const q=norm($('xSearch').value),g=$('xGroup').value,onlyF=$('xOnly').checked,onlyA=$('xOnlyAv').checked,cnt=this.counts();
   const list=state.students.filter(s=>(!g||tgOf(s)===g)&&(!q||norm(s.name+' '+firstLastName(s.name)+' '+tgOf(s)).includes(q))&&(!onlyF||cnt[s.id])&&(!onlyA||avisOf(s.id)))
    .sort((a,b)=>classSort(tgOf(a),tgOf(b))||a.name.localeCompare(b.name,'ca'));
-  // Les classes comencen tancades. S'obren clicant-les, o soles si es cerca, si es tria un grup o si hi ha l'alumne obert.
+  // Sense cerca ni grup triat: una targeta per nivell (amb el seu color) i, a dins, una rajola per grup.
+  // En clicar una rajola s'obre la llista d'aquell grup a sota. Amb cerca o grup triat: llista directa per grups.
   const auto=!!(q||g),by=new Map();list.forEach(s=>{const t=tgOf(s);if(!by.has(t))by.set(t,[]);by.get(t).push(s)});
-  let out='';for(const [t,ss] of by){const open=auto||this.openGroups.has(t)||ss.some(s=>s.id===this.sel);const nAv=ss.filter(s=>avisOf(s.id)).length,nF=ss.filter(s=>cnt[s.id]).length;
-   out+=`<button type="button" class="sg sgb ${open?'open':''}" data-g="${html(t)}"><span class="caret">▸</span><span class="gname">${html(t)}</span><span class="gcnt">${ss.length} ${ss.length===1?'alumne':'alumnes'}${nF?' · '+nF+' amb faltes':''}${nAv?` · <b>${nAv} amb avís</b>`:''}</span></button>`;
-   if(open)out+=ss.map(s=>this.row(s,cnt[s.id]||0)).join('')}
+  const lvOf=t=>{const m=String(t).match(/^(\d\S*\s+(?:ESO|BATX\S*))\s*(.*)$/i);return m?{lv:m[1],short:m[2]||m[1]}:{lv:'Altres',short:t}};
+  const lvCol=t=>{const m=String(t).match(/^(\d)\S*\s+(ESO|BATX)/i);return (typeof COURSE_COLORS!=='undefined'&&m&&COURSE_COLORS[(m[2].toUpperCase()==='ESO'?'eso':'batx')+m[1]])||'#5d7a74'};
+  const stats=ss=>({n:ss.length,f:ss.filter(s=>cnt[s.id]).length,a:ss.filter(s=>avisOf(s.id)).length});
+  const sum=(st,short)=>`${st.n} ${st.n===1?'alumne':'alumnes'}${st.f?` · ${st.f} amb faltes`:''}`;
+  const avPill=a=>a?`<span class="avpill">${a} amb avís</span>`:'';
+  if(this.sel&&!this.openGroup){const s0=state.students.find(x=>x.id===this.sel);if(s0)this.openGroup=tgOf(s0)}
+  let out='';
+  if(auto){for(const [t,ss] of by)out+=`<div class="sg sgflat" style="--lc:${lvCol(t)}">${html(t)}<span>${sum(stats(ss))}</span></div>`+ss.map(s=>this.row(s,cnt[s.id]||0)).join('')}
+  else{
+   const lv=new Map();for(const [t,ss] of by){const L=lvOf(t).lv;if(!lv.has(L))lv.set(L,[]);lv.get(L).push([t,ss])}
+   for(const [L,gs] of lv){const all=gs.flatMap(x=>x[1]),st=stats(all),col=lvCol(gs[0][0]),openHere=gs.find(x=>x[0]===this.openGroup);
+    out+=`<section class="lvl" style="--lc:${col}"><div class="lvh"><span class="lvname">${html(L)}</span><span class="lvsum">${sum(st)}</span>${avPill(st.a)}</div><div class="gtiles">`+
+     gs.map(([t,ss])=>{const x=stats(ss);return `<button type="button" class="gt ${t===this.openGroup?'on':''}" data-g="${html(t)}" aria-expanded="${t===this.openGroup}"><span class="gtl">${html(lvOf(t).short)}</span><span class="gts">${x.n} ${x.n===1?'alumne':'alumnes'}</span><span class="gts">${x.f?x.f+' amb faltes':'cap falta'}</span>${x.a?`<span class="gtav">${x.a} amb avís</span>`:''}</button>`}).join('')+`</div>`+
+     (openHere?`<div class="glist"><div class="glh">${html(openHere[0])}<button type="button" class="gclose" data-close="1">Tanca ✕</button></div>${openHere[1].map(s=>this.row(s,cnt[s.id]||0)).join('')}</div>`:'')+`</section>`}
+  }
+  $('xList').className='xlist '+(auto?'slist':'lvlgrid');
   $('xList').innerHTML=out||'<div class="empty">Cap alumne coincideix.</div>';
-  $('xList').querySelectorAll('.sgb').forEach(b=>b.onclick=()=>{const t=b.dataset.g;if(auto&&!this.openGroups.has(t)){this.openGroups.add(t)}this.openGroups.has(t)?this.openGroups.delete(t):this.openGroups.add(t);if(!this.openGroups.has(t)&&this.sel&&tgOf(state.students.find(x=>x.id===this.sel)||{})===t)this.sel='';this.render()});
+  $('xList').querySelectorAll('.gt').forEach(b=>b.onclick=()=>{const t=b.dataset.g;this.openGroup=this.openGroup===t?'':t;this.sel='';this.render();if(this.openGroup){const el=$('xList').querySelector('.glist');if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+  $('xList').querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{this.openGroup='';this.sel='';this.render()});
   $('xList').querySelectorAll('.sname').forEach(b=>b.onclick=()=>{const id=b.dataset.id;this.sel=this.sel===id?'':id;this.render();if(this.sel){const el=$('xList').querySelector(`.srow[data-id="${CSS.escape(id)}"]`);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}});
   $('xList').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const id=b.closest('.srow').dataset.id,w=b.dataset.w;setAvis(id,w,!avisCodes(id).includes(w))});
   const open=this.sel&&$('xList').querySelector('.srow.open');if(open)this.bindBody(open)},
