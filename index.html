@@ -678,7 +678,7 @@ catch(e){isAuthErr(e.message)?authFail(e.message):toast(e.message)}finally{setBu
 // ===== CONSULTA GENERAL (mòdul propi: les seves variables no es barregen amb les de la resta de la pàgina) =====
 const Consulta=(()=>{
 const APP=window.APP;
-const state={by:'group',period:'week',offset:0,sort:'total',open:new Set(),openSub:{},busy:false,pick:{tab:'people',groups:[],people:[],off:new Set()},sumWeek:'this'};
+const state={by:'group',period:'week',offset:0,sort:'alpha',open:new Set(),openSub:{},busy:false,pick:{tab:'people',groups:[],people:[],off:new Set()},sumWeek:'this'};
 function setBusy(v){state.busy=v;['pdfBtn','sendBtn','doSend','doSum','mailBtn','weeklyBtn'].forEach(id=>{if($(id))$(id).disabled=v})}
 const showLogin=m=>authFail(m);
 async function makeWeekly(){if(state.busy)return;setBusy(true);loading('Creant el resum setmanal al Drive…');try{const r=await call('weeklyDoc',APP.token);warning('');$('globalAlert').innerHTML=`S'ha creat <a href="${html(r.url)}" target="_blank" rel="noopener">${html(r.name)}</a> a la carpeta «Resum Setmanal», amb ${r.faults} faltes (del ${html(dayCat(r.from))} al ${html(dayCat(r.to))}).`;$('globalAlert').className='banner'}catch(e){isAuthErr(e.message)?authFail(e.message):warning(e.message,true)}finally{setBusy(false);loading(false)}}
@@ -707,21 +707,24 @@ return {from:'0000-01-01',to:'9999-12-31',label:'Totes les faltes'}}
 
 // ===== AGREGACIÓ =====
 const BY={group:{title:'Faltes per <em>grup</em>',name:'Grup',pdf:'Faltes per grup'},student:{title:'Faltes per <em>alumne</em>',name:'Alumne/a',pdf:'Faltes per alumne'},teacher:{title:'Faltes per <em>docent</em>',name:'Docent',pdf:'Faltes per docent'},reason:{title:'Faltes per <em>motiu</em>',name:'Motiu',pdf:'Faltes per motiu'}};
-const SORTS={total:'Més faltes',totalAsc:'Menys faltes',falta:'Més faltes greus',lleu:'Més faltes lleus',people:'Més alumnes diferents',last:'Darrera falta més recent',name:'Nom (A–Z)',group:'Grup (per alumnes)'};
+const SORTS={alpha:'Ordre alfabètic',total:'Més faltes',totalAsc:'Menys faltes',falta:'Més faltes greus',lleu:'Més faltes lleus',people:'Més alumnes diferents',last:'Darrera falta més recent',group:'Grup (per alumnes)'};
 function filtered(from,to){const f=$('fType').value,l=$('fLevel').value,q=norm($('fSearch').value);
 return APP.all.faults.filter(x=>x.date>=from&&x.date<=to&&(!f||x.type===f)&&(!l||levelOf(x.group)===l)&&(!q||norm(x.student+' '+firstLast(x.student)+' '+x.group+' '+x.teacher+' '+firstLast(x.teacher)+' '+x.reasons.join(' ')).includes(q)))}
 function keysOf(x){if(state.by==='group')return [x.group];if(state.by==='student')return [x.studentId];if(state.by==='teacher')return [x.teacherEmail];return x.reasons.length?x.reasons:['Altres']}
 function aggregate(list){const m=new Map();for(const x of list)for(const k of keysOf(x)){let r=m.get(k);if(!r){r={key:k,name:state.by==='group'?x.group:state.by==='student'?x.student:state.by==='teacher'?x.teacher:k,group:x.group,total:0,lleu:0,falta:0,people:new Set(),last:'',items:[]};m.set(k,r)}
 r.total++;x.type==='Lleu'?r.lleu++:r.falta++;r.people.add(x.studentId);if(x.date>r.last)r.last=x.date;r.items.push(x)}
 const rows=[...m.values()];const s=state.sort,by=(a,b)=>String(a.name).localeCompare(String(b.name),'ca');
-rows.sort({total:(a,b)=>b.total-a.total||by(a,b),totalAsc:(a,b)=>a.total-b.total||by(a,b),falta:(a,b)=>b.falta-a.falta||b.total-a.total||by(a,b),lleu:(a,b)=>b.lleu-a.lleu||b.total-a.total||by(a,b),people:(a,b)=>b.people.size-a.people.size||b.total-a.total,last:(a,b)=>b.last.localeCompare(a.last)||b.total-a.total,name:by,group:(a,b)=>gkey(a.group).localeCompare(gkey(b.group))||b.total-a.total||by(a,b)}[s]||((a,b)=>b.total-a.total));return rows}
+// Ordre alfabètic per defecte. Els grups van per nivell (tota l'ESO abans que el batxillerat) i després per lletra: 1r ESO A, 1r ESO B… 1r ESO SIEI, 2n ESO A…
+const cls=(a,b)=>LEVEL_ORDER(levelOf(a))-LEVEL_ORDER(levelOf(b))||gkey(a).localeCompare(gkey(b),'ca',{numeric:true});
+const alpha=state.by==='group'?(a,b)=>cls(a.name,b.name):state.by==='student'?(a,b)=>cls(a.group,b.group)||by(a,b):by;
+rows.sort({total:(a,b)=>b.total-a.total||by(a,b),totalAsc:(a,b)=>a.total-b.total||by(a,b),falta:(a,b)=>b.falta-a.falta||b.total-a.total||by(a,b),lleu:(a,b)=>b.lleu-a.lleu||b.total-a.total||by(a,b),people:(a,b)=>b.people.size-a.people.size||b.total-a.total,last:(a,b)=>b.last.localeCompare(a.last)||b.total-a.total,alpha,group:(a,b)=>cls(a.group,b.group)||by(a,b)}[s]||alpha);return rows}
 function columns(){const c=[{k:'name',h:BY[state.by].name}];if(state.by==='student')c.push({k:'group',h:'Grup'});c.push({k:'total',h:'Total',n:1},{k:'lleu',h:'Lleus',n:1},{k:'falta',h:'Faltes',n:1});
 if(state.by!=='student')c.push({k:'people',h:state.by==='teacher'?'Alumnes diferents':'Alumnes',n:1});c.push({k:'last',h:'Darrera',n:1,sm:1});return c}
-const COLSORT={name:'name',group:'group',total:'total',lleu:'lleu',falta:'falta',people:'people',last:'last'};
+const COLSORT={name:'alpha',group:'group',total:'total',lleu:'lleu',falta:'falta',people:'people',last:'last'};
 
 // ===== PINTAR =====
 function fillLevels(){const ls=[...new Set(APP.all.staff.groups.map(g=>g.level).concat(APP.all.faults.map(f=>levelOf(f.group))))].filter(Boolean).sort((a,b)=>LEVEL_ORDER(a)-LEVEL_ORDER(b)||a.localeCompare(b));const cur=$('fLevel').value;$('fLevel').innerHTML='<option value="">Tots els nivells</option>'+ls.map(l=>`<option>${html(l)}</option>`).join('');$('fLevel').value=cur}
-function fillSorts(){const keys=Object.keys(SORTS).filter(k=>(k!=='group'||state.by==='student')&&(k!=='people'||state.by!=='student'));if(!keys.includes(state.sort))state.sort='total';$('fSort').innerHTML=keys.map(k=>`<option value="${k}">Ordena: ${SORTS[k]}</option>`).join('');$('fSort').value=state.sort}
+function fillSorts(){const keys=Object.keys(SORTS).filter(k=>(k!=='group'||state.by==='student')&&(k!=='people'||state.by!=='student'));if(!keys.includes(state.sort))state.sort='alpha';$('fSort').innerHTML=keys.map(k=>`<option value="${k}">Ordena: ${SORTS[k]}</option>`).join('');$('fSort').value=state.sort}
 function render(){if(!APP.all)return;fillSorts();document.querySelectorAll('#groupSeg button').forEach(b=>b.classList.toggle('selected',b.dataset.v===state.by));document.querySelectorAll('#periodSeg button').forEach(b=>b.classList.toggle('selected',b.dataset.v===state.period));
 const r=range(state.period,state.offset),prev=range(state.period,state.offset-1);$('periodLabel').textContent=r.label;$('prevP').disabled=state.period==='all';$('nextP').disabled=state.period==='all'||state.offset>=0;$('todayP').disabled=state.offset===0;
 const list=filtered(r.from,r.to),plist=state.period==='all'?null:filtered(prev.from,prev.to);
