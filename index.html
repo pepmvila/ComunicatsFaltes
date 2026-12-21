@@ -274,6 +274,27 @@ tr.expand td{background:#fbfdfc;padding:12px 14px 16px 34px}
 .menu-list .sep{height:1px;background:var(--line);margin:6px 8px}
 .menu-list .ico{width:24px;text-align:center}
 .view-narrow{max-width:820px}
+/* Barra lateral (tutors i convivència a l'ordinador) i vista doble (docents a l'ordinador) */
+.sidenav{display:none}
+.mhead{padding:12px 14px 4px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mhead span{display:block;margin-top:2px;font-size:13px;letter-spacing:0;text-transform:none;font-weight:700;color:var(--brand-ink)}
+@media(min-width:1000px){
+ #appView.nav-side .appgrid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}
+ #appView.nav-side .sidenav{display:block;position:sticky;top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 2px 10px #0d3f3a0f}
+ .sidenav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;text-align:left;padding:12px 14px;border-radius:11px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;font-family:inherit}
+ .sidenav button:hover{background:var(--brand-50)}
+ .sidenav button.on{background:var(--brand);color:#fff}
+ .sidenav .sep{height:1px;background:var(--line);margin:8px 10px}
+ .sidenav .ico{width:24px;text-align:center}
+ #appView.nav-side .mainnav,#appView.dual .mainnav{display:none}
+ #appView.nav-side .viewbar:has(#testBadge.hidden),#appView.dual .viewbar:has(#testBadge.hidden){display:none}
+ #appView.dual .appmain{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+ #appView.dual .viewbar{grid-column:1/-1}
+ #appView.dual #viewForm,#appView.dual #viewMeves{max-width:none}
+ #appView.dual #viewMeves .panel{padding:18px}
+ #appView.dual #viewMeves h2{font-size:18px}
+ #appView.dual #viewMeves .recent-card{font-size:13px;padding:10px 12px}
+}
 .two-col{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:18px;align-items:start}
 /* Selector d'alumnes (expedient i avisos) */
 .spick{display:grid;gap:8px;margin-bottom:10px}
@@ -295,14 +316,13 @@ tr.expand td{background:#fbfdfc;padding:12px 14px 16px 34px}
 .hist{list-style:none;margin:0;padding:0;font-size:13px}.hist li{padding:6px 0;border-bottom:1px dashed #e3ece9}
 /* Avisos: 3 colors per a l'estat de l'alumne, a totes les targetes */
 .av-expulsio{--av:#c62828;--avbg:#fdecea}
-.av-sortides{--av:#e67700;--avbg:#fff2e0}
-.av-senseSortides{--av:#6a1b9a;--avbg:#f4e9f8}
+/* Sortides: el primer avís és un lila suau i la pèrdua definitiva, el mateix to més intens (transició) */
+.av-sortides{--av:#a372c4;--avbg:#f8f1fc}
+.av-senseSortides{--av:#5e1590;--avbg:#ecdcf6}
 .av{background:var(--avbg)!important;box-shadow:inset 5px 0 0 var(--av)}
 tr.row.av td{background:var(--avbg)!important}
-.avm-expulsio-senseSortides,tr.row.avm-expulsio-senseSortides{background:repeating-linear-gradient(135deg,#c62828 0px 26px,#6a1b9a 26px 52px) left bottom/100% 5px no-repeat,repeating-linear-gradient(135deg,#f9d9d6 0px 26px,#ead8f3 26px 52px)!important}
-.avm-expulsio-sortides,tr.row.avm-expulsio-sortides{background:repeating-linear-gradient(135deg,#c62828 0px 26px,#e67700 26px 52px) left bottom/100% 5px no-repeat,repeating-linear-gradient(135deg,#f9d9d6 0px 26px,#ffe6c7 26px 52px)!important}
-.avm-senseSortides-sortides,tr.row.avm-senseSortides-sortides{background:repeating-linear-gradient(135deg,#6a1b9a 0px 26px,#e67700 26px 52px) left bottom/100% 5px no-repeat,repeating-linear-gradient(135deg,#ead8f3 0px 26px,#ffe6c7 26px 52px)!important}
-.avm-expulsio-senseSortides-sortides,tr.row.avm-expulsio-senseSortides-sortides{background:repeating-linear-gradient(135deg,#c62828 0px 26px,#6a1b9a 26px 52px,#e67700 52px 78px) left bottom/100% 5px no-repeat,repeating-linear-gradient(135deg,#f9d9d6 0px 26px,#ead8f3 26px 52px,#ffe6c7 52px 78px)!important}
+.avm-expulsio-senseSortides,tr.row.avm-expulsio-senseSortides{background:repeating-linear-gradient(135deg,#c62828 0px 26px,#5e1590 26px 52px) left bottom/100% 5px no-repeat,repeating-linear-gradient(135deg,#f9d9d6 0px 26px,#e4cff3 26px 52px)!important}
+.avm-expulsio-sortides,tr.row.avm-expulsio-sortides{background:repeating-linear-gradient(135deg,#c62828 0px 26px,#a372c4 26px 52px) left bottom/100% 5px no-repeat,repeating-linear-gradient(135deg,#f9d9d6 0px 26px,#f1e4f9 26px 52px)!important}
 tr.row.avm td{background:transparent!important}
 tr.row.av td:first-child{box-shadow:inset 5px 0 0 var(--av)}
 .av-chip{display:inline-block;background:var(--av);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.3px;padding:2px 8px;border-radius:10px;white-space:nowrap;vertical-align:middle;margin-left:6px}
@@ -340,18 +360,19 @@ tr.row.av td:first-child{box-shadow:inset 5px 0 0 var(--av)}
 .sname .caret{color:var(--muted);transition:transform .15s;width:12px}.srow.open .sname .caret{transform:rotate(90deg)}
 .srow.open{outline:2px solid var(--brand);outline-offset:-2px;border-radius:10px;margin:4px 0}
 .srow.open .sname .nm{font-size:16px}
+.srow.open .sname{flex:1 1 100%}.srow.open .av-mini{padding:0 12px 10px 34px}
 .av-mini{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0}
 .av-btn.sm{padding:6px 10px;font-size:12.5px;border-radius:9px;border-width:2px}
 .sbody{padding:4px 16px 16px 34px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:var(--muted);align-items:center}
 @media(max-width:900px){.two-col{grid-template-columns:1fr}}
-@media(max-width:560px){.gtiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lvl{padding:14px 12px 14px}.gt{padding:12px}.gtl{font-size:22px}.sgflat{flex-wrap:wrap}.sbody{padding:4px 12px 14px}.av-mini{padding:0 12px 10px}.xfilters select,.xfilters input[type=search]{min-width:0;flex:1 1 100%}.menu-btn{min-width:0;width:100%}.mainnav{flex:1}.periods{grid-template-columns:repeat(2,minmax(0,1fr))}.av-buttons{grid-template-columns:1fr}}
+@media(max-width:560px){.srow .sname{flex-wrap:wrap;row-gap:4px;text-align:left}.srow .sname .nm{flex:1 1 calc(100% - 90px)}.srow .sname .cnt{margin-left:auto}.srow .sname .av-chip{margin-left:22px}.srow .sname .av-chip~.av-chip{margin-left:0}.gtiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lvl{padding:14px 12px 14px}.gt{padding:12px}.gtl{font-size:22px}.sgflat{flex-wrap:wrap}.sbody{padding:4px 12px 14px}.av-mini{padding:0 12px 10px}.xfilters select,.xfilters input[type=search]{min-width:0;flex:1 1 100%}.menu-btn{min-width:0;width:100%}.mainnav{flex:1}.periods{grid-template-columns:repeat(2,minmax(0,1fr))}.av-buttons{grid-template-columns:1fr}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="towers" viewBox="0 0 502 283"><path fill-rule="evenodd" d="M482,18 479,14 467,14 461,10 457,10 451,4 444,3 312,4 303,6 298,9 296,18 291,21 291,26 294,31 294,96 292,98 275,101 206,101 203,98 202,89 203,76 201,55 203,25 197,18 192,19 175,13 170,8 17,7 12,18 7,21 9,25 9,125 6,131 4,150 4,209 9,243 15,250 32,255 37,260 42,261 51,267 58,268 69,275 75,274 82,277 85,271 92,267 95,254 95,116 93,108 95,100 94,45 96,43 147,44 149,46 150,115 153,125 154,171 156,177 155,192 157,209 160,217 163,247 168,254 176,255 188,261 190,264 197,263 203,267 207,260 216,253 217,192 216,180 210,177 207,170 207,139 209,137 289,137 291,139 291,231 298,237 315,242 317,245 325,245 328,249 330,249 335,241 342,237 347,195 347,42 349,40 427,40 429,42 429,81 432,94 435,170 440,209 442,212 443,241 447,247 454,251 460,251 463,254 467,254 471,258 484,260 490,251 494,251 497,232 495,225 495,208 489,183 488,142 485,116 485,94 482,74Z"/></symbol></svg>
 <div id="loginView" class="login"><div class="panel"><div class="login-logo" role="img" aria-label="Som Mestres"><svg class="towers" aria-hidden="true"><use href="#towers"/></svg><span class="wordmark"></span></div><h1>Gestió de <em>faltes</em></h1><p class="muted">Accés del personal del centre</p><div id="loginError" class="banner error hidden"></div><form id="loginForm"><div class="field"><label for="email">Correu del centre</label><input id="email" type="email" autocomplete="username" required placeholder="nom@xtec.cat"></div><div class="field"><label for="pin">PIN personal</label><div class="pin-wrap"><input id="pin" type="password" minlength="4" maxlength="20" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="button" class="pin-eye" aria-pressed="false" aria-label="Mostra el PIN" title="Mostra el PIN"><svg class="on" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div></div><button id="loginBtn" class="btn" style="width:100%">Entrar</button></form></div></div>
 <div id="appView" class="hidden"><header class="topbar"><div class="topbar-inner"><div class="brand"><span class="logo" role="img" aria-label="Som Mestres"><svg class="towers" aria-hidden="true"><use href="#towers"/></svg><span class="wordmark"></span></span><span class="brand-sep"></span><div><h1>Gestió de <em>faltes</em></h1><div id="sessionLabel" class="muted small"></div></div></div><div class="header-actions"><span id="clock" class="muted small"></span><button id="refreshBtn" class="btn outline tiny">Actualitzar</button><button id="settingsBtn" class="btn outline tiny icon-btn" title="Ajustos" aria-label="Ajustos">⚙️</button><button id="logoutBtn" class="btn secondary tiny">Sortir</button></div></div></header><main class="wrap">
 <div id="globalAlert" class="banner hidden"></div>
-<div class="viewbar"><div class="mainnav"><button id="menuBtn" class="menu-btn" type="button" aria-haspopup="true" aria-expanded="false"><span><span id="menuIco" class="ico"></span> <span id="menuLabel">Falta</span></span><span class="caret">▾</span></button><div id="menuList" class="menu-list hidden" role="menu"></div></div><span id="testBadge" class="test-badge hidden" title="Els correus només arriben a les adreces de proves">MODE DE PROVES</span></div>
+<div class="appgrid"><nav id="sideNav" class="sidenav" aria-label="Menú"></nav><div class="appmain"><div class="viewbar"><div class="mainnav"><button id="menuBtn" class="menu-btn" type="button" aria-haspopup="true" aria-expanded="false"><span><span id="menuIco" class="ico"></span> <span id="menuLabel">Falta</span></span><span class="caret">▾</span></button><div id="menuList" class="menu-list hidden" role="menu"></div></div><span id="testBadge" class="test-badge hidden" title="Els correus només arriben a les adreces de proves">MODE DE PROVES</span></div>
 <div id="viewForm" class="view view-narrow"><section class="panel"><div class="line"><h2 id="formTitle">Nova <em>falta</em></h2></div>
 <div class="field"><label>Tipus de falta</label><div class="type-switch" role="radiogroup" aria-label="Tipus de falta"><button type="button" class="type-btn selected" data-type="Lleu" role="radio" aria-checked="true">Falta lleu<small>contrària a les normes</small></button><button type="button" class="type-btn greu" data-type="Falta" role="radio" aria-checked="false">Falta<small>greument perjudicial</small></button></div></div>
 <div class="field"><label for="studentSearch">Alumne o alumna</label><input id="studentSearch" autocomplete="off" placeholder="Nom, curs (1r A) o ID"><div id="suggestions" class="results hidden"></div><button id="selectedStudent" type="button" class="chosen hidden" title="Clica per cercar un altre alumne"></button></div>
@@ -363,7 +384,7 @@ tr.row.av td:first-child{box-shadow:inset 5px 0 0 var(--av)}
 </div>
 <div id="viewMeves" class="view view-narrow hidden"><section class="panel" id="recentPanel"><div class="line panel-head"><h2>Les meves <em>faltes</em></h2><span class="muted small">Darrers 30 dies</span></div><div id="recentList"><div class="empty">Carregant…</div></div></section></div>
 <div id="viewExpedient" class="view hidden"><section class="panel"><div class="line" style="flex-wrap:wrap;gap:8px"><h2 style="margin:0">Expedient <em>i avisos</em></h2><div class="legend"><span class="av-chip av-expulsio" style="margin:0">AVÍS EXPULSIÓ</span><span class="av-chip av-sortides" style="margin:0">AVÍS SORTIDES</span><span class="av-chip av-senseSortides" style="margin:0">SENSE SORTIDES</span></div></div>
-<p class="helper">Tria un grup per veure'n els alumnes, o cerca directament un nom. Clica un alumne per veure'n les faltes. Cada avís es posa o es treu clicant el seu botó, i un alumne en pot tenir més d'un.</p>
+<p class="helper">Tria un grup per veure'n els alumnes, o cerca directament un nom. Clica un alumne per veure'n les faltes. Cada avís es posa o es treu clicant el seu botó. Els dos avisos de sortides s'exclouen; el d'expulsió es pot afegir a qualsevol.</p>
 <div class="xfilters"><select id="xGroup" aria-label="Grup"></select><input id="xSearch" type="search" placeholder="Cerca un alumne…" autocomplete="off"><label class="chk"><input type="checkbox" id="xOnly">Només amb faltes</label><label class="chk"><input type="checkbox" id="xOnlyAv">Només amb avís</label></div>
 <div id="xList" class="slist xlist"></div></section></div>
 <div id="viewConsulta" class="view hidden">
@@ -375,7 +396,7 @@ tr.row.av td:first-child{box-shadow:inset 5px 0 0 var(--av)}
 <div class="kpis" id="kpis"></div>
 <section class="panel"><div class="report-head"><div><h2 id="reportTitle" style="margin:0">Faltes per <em>grup</em></h2><div id="reportSub" class="muted small"></div></div><div class="report-actions"><button id="mailBtn" class="btn outline" title="Envia els resums setmanals als tutors">✉️ Resums als tutors</button><button id="weeklyBtn" class="btn outline" title="Crea al Drive el resum de dimecres a dimarts">🗂️ Resum setmanal al Drive</button><label class="chk"><input type="checkbox" id="withDetail">Inclou el detall de cada falta</label><button id="pdfBtn" class="btn outline big">📄 Generar PDF</button><button id="sendBtn" class="btn big">📨 Generar i enviar PDF</button></div></div>
 <div class="tbl-wrap"><table class="res" id="resTable"><thead></thead><tbody></tbody></table></div><p class="helper" style="margin-top:10px">Clica una fila per veure'n el detall. Clica el títol d'una columna per ordenar-la.</p></section>
-</div></main></div>
+</div></div></div></main></div>
 <div id="toast" role="status"></div>
 <div id="sendModal" class="modal-backdrop hidden" role="presentation"><div class="modal-window send-window" role="dialog" aria-modal="true" aria-labelledby="sendTitle"><div class="modal-head"><h2 id="sendTitle">Revisa la falta</h2><button id="closeSend" type="button" class="btn secondary tiny" aria-label="Tanca">✕</button></div><div id="sendTest" class="banner hidden">Mode de proves: el correu només arribarà a les adreces de proves. Dins el correu veuràs a qui s'hauria enviat.</div><div id="sendError" class="banner error hidden"></div><div id="sendSummary" class="sum"></div><h3 style="margin:0 0 6px">S'enviarà a</h3><ul id="sendRecips" class="recips"></ul><div class="modal-actions"><button id="cancelSend" type="button" class="btn secondary">Corregeix</button><button id="confirmSend" type="button" class="btn">Sí, envia-la</button></div></div></div>
  <div id="detailModal" class="modal-backdrop hidden" role="presentation"><div class="modal-window send-window" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal-head"><h2 id="detailTitle">Falta</h2><button id="closeDetail" type="button" class="btn secondary tiny" aria-label="Tanca">✕</button></div><div id="detailError" class="banner error hidden"></div><div id="detailSummary" class="sum"></div><h3 style="margin:0 0 6px">Enviada a</h3><ul id="detailRecips" class="recips"></ul><div class="detail-actions"><button id="detailPdf" type="button" class="btn outline">📄 Veure el document</button><button id="detailRepeat" type="button" class="btn">↻ Repetir falta</button></div></div></div>
@@ -421,7 +442,7 @@ function setBusy(v){state.busy=v;['refreshBtn','loginBtn','reviewBtn','confirmSe
 let busyTimer=null;
 function loading(msg){clearTimeout(busyTimer);if(msg===false){$('busyOverlay').classList.remove('show');return}$('busyMsg').textContent=msg;busyTimer=setTimeout(()=>$('busyOverlay').classList.add('show'),200)}
 function showLogin(){state.forcePin=false;resetEyes();['settingsModal','sendModal','detailModal','pickModal','sumModal'].forEach(id=>$(id).classList.add('hidden'));state.all=null;state.token=null;state.teacher=null;store.del();$('appView').classList.add('hidden');$('loginView').classList.remove('hidden')}
-function showApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('sessionLabel').textContent='Sessió: '+firstLastName(state.teacher);tick();go(initialView())}
+function showApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('sessionLabel').textContent='Sessió: '+firstLastName(state.teacher);tick();state.access=((store.get()||{}).access)||{level:'basic',groups:[]};VIEWS=buildViews();setRoleClasses();go(initialView())}
 function tick(){$('clock').textContent=new Intl.DateTimeFormat('ca-ES',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date())}
 async function signIn(e){e.preventDefault();$('loginError').classList.add('hidden');setBusy(true);loading('Comprovant l\'accés…');try{const r=await call('login',$('email').value,$('pin').value);state.token=r.token;state.teacher=r.teacher;state.email=r.email;store.set({token:r.token,teacher:r.teacher,email:r.email,exp:r.exp});$('pin').value='';resetEyes();showApp();await refresh(true);if(r.initialPin&&!state.forcePin)openSettings(true)}catch(x){$('loginError').textContent=x.message;$('loginError').classList.remove('hidden')}finally{setBusy(false);loading(false)}}
 async function signOut(){try{if(state.token)await call('logout',state.token)}catch(e){}finally{showLogin()}}
@@ -544,7 +565,7 @@ $('faultDate').value=state.today||isoToday();state.slot=currentSlot();go('falta'
 let prev=String(r.facts||'').trim();if(prev.startsWith(REPEAT_INTRO))prev=prev.slice(REPEAT_INTRO.length).replace(/^\s+/,'');$('facts').value=REPEAT_INTRO+'\n'+prev;countFacts();
 $('detailModal').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});toast('Falta copiada. Revisa el dia i el moment abans d\'enviar-la.')}
 
-async function refresh(first,keepAlert){if(!state.token)return;try{const d=await call('snapshot',state.token);state.students=d.students;state.groups=d.groups||{};state.reasons=d.reasons||[];state.slots=d.slots||[];state.recent=d.recent||[];state.test=!!d.test;state.copyTeacher=!!d.copyTeacher;state.hasConvivencia=!!d.hasConvivencia;state.today=d.today;state.warnings=d.warnings||{};if(d.warningTypes)state.warningTypes=d.warningTypes;state.canSend=!!d.canSend;if(d.mustChangePin&&!state.forcePin)openSettings(true);state.maxDaysBack=d.maxDaysBack||30;
+async function refresh(first,keepAlert){if(!state.token)return;try{const d=await call('snapshot',state.token);state.students=d.students;state.groups=d.groups||{};state.reasons=d.reasons||[];state.slots=d.slots||[];state.recent=d.recent||[];state.test=!!d.test;state.copyTeacher=!!d.copyTeacher;state.hasConvivencia=!!d.hasConvivencia;state.today=d.today;applyAccess(d.access);state.warnings=d.warnings||{};if(d.warningTypes)state.warningTypes=d.warningTypes;state.canSend=!!d.canSend;if(d.mustChangePin&&!state.forcePin)openSettings(true);state.maxDaysBack=d.maxDaysBack||30;
 state.types=d.types||state.types;setupForm();renderRecent();if(state.view==='expedient')Exp.render();if(state.selected){const s=state.students.find(x=>x.id===state.selected.id);s?chooseStudent(s.id):clearSelection()}if(!keepAlert)warning('')}catch(e){if(/sessió caducada|cal iniciar sessió|no tens accés/i.test(e.message)){showLogin();toast(e.message)}else warning(e.message,true)}}
 
 // ===== AJUSTOS (canvi de PIN) =====
@@ -562,6 +583,7 @@ window.APP=state;            // la consulta hi accedeix (token, totes les faltes
 state.all=null;              // totes les faltes (consultaData): es carreguen el primer cop que es necessiten
 state.warnings={};           // avisos actuals de cada alumne: {id:{codes:[...], since:{code:{date,teacher}}}}
 state.warningTypes=[{code:'expulsio',label:'Avís d’expulsió'},{code:'senseSortides',label:'Ha perdut el dret a sortides'},{code:'sortides',label:'Avís de pèrdua de sortides'}];
+// Els dos avisos de sortides s'exclouen (el servidor treu l'altre); el d'expulsió és independent.
 const AV_SHORT={expulsio:'AVÍS EXPULSIÓ',sortides:'AVÍS SORTIDES',senseSortides:'SENSE SORTIDES'};
 const isAuthErr=m=>/sessió caducada|cal iniciar sessió|crear el teu pin/i.test(m);
 function authFail(msg){showLogin();toast(msg)}
@@ -581,24 +603,39 @@ const tgOf=s=>s.tg||classLabel(s);
 
 async function ensureAll(force){if(state.all&&!force)return true;loading('Carregant les faltes…');try{state.all=await call('consultaData',state.token);state.warnings=state.all.warnings.current||{};if(state.all.warningTypes)state.warningTypes=state.all.warningTypes;return true}catch(e){isAuthErr(e.message)?authFail(e.message):warning(e.message,true);return false}finally{loading(false)}}
 
-const VIEWS=[
- {id:'falta',label:'Posar falta',ico:'✏️'},{id:'meves',label:'Les meves faltes',ico:'📋'},
- {sep:1},{id:'expedient',label:'Expedient i avisos',ico:'📁'},{id:'consulta',label:'Consulta general',ico:'📊'}];
-const VIEW_KEY='gestio_faltes_vista';
-state.view='';
-function renderMenu(){$('menuList').innerHTML=VIEWS.map(v=>v.sep?'<div class="sep"></div>':`<button type="button" role="menuitem" data-v="${v.id}" class="${state.view===v.id?'on':''}"><span class="ico">${v.ico}</span>${html(v.label)}</button>`).join('');
-$('menuList').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeMenu();go(b.dataset.v)})}
+// ===== MENÚ SEGONS EL PERFIL =====
+// full (Convivència/Direcció): tot · tutor: les seves faltes i «El meu grup» · basic: només Posar falta i Les meves faltes.
+// El servidor també ho comprova: aquí només es decideix què es mostra.
+state.access={level:'basic',groups:[]};
+const WIDE=window.matchMedia('(min-width:1000px)');
+const isDual=()=>state.access.level==='basic'&&WIDE.matches;   // docent sense tutoria, a l'ordinador: formulari i les seves faltes alhora
+function buildViews(){const a=state.access,base=[{id:'falta',label:'Posar falta',ico:'✏️'},{id:'meves',label:'Les meves faltes',ico:'📋'}];
+ if(a.level==='full')return base.concat([{sep:1},{id:'expedient',label:'Expedient i avisos',ico:'📁'},{id:'consulta',label:'Consulta general',ico:'📊'}]);
+ if(a.level==='tutor')return base.concat([{head:'El meu grup',sub:a.groups.join(', ')},{id:'expedient',label:'Expedient i avisos',ico:'📁'},{id:'consulta',label:'Consulta del grup',ico:'📊'}]);
+ return base}
+let VIEWS=buildViews();
+const myGroups=()=>state.access.level==='full'?null:state.access.groups||[];
+const inMine=t=>{const g=myGroups();return !g||g.some(x=>groupKey(x)===groupKey(t))};
+function setRoleClasses(){const a=$('appView');['role-full','role-tutor','role-basic','nav-side','dual'].forEach(c=>a.classList.remove(c));a.classList.add('role-'+state.access.level);a.classList.toggle('nav-side',state.access.level!=='basic');a.classList.toggle('dual',isDual())}
+function renderMenu(){const items=VIEWS.map(v=>v.sep?'<div class="sep"></div>':v.head?`<div class="mhead">${html(v.head)}${v.sub?`<span>${html(v.sub)}</span>`:''}</div>`:`<button type="button" role="menuitem" data-v="${v.id}" class="${state.view===v.id?'on':''}" ${state.view===v.id?'aria-current="page"':''}><span class="ico">${v.ico}</span>${html(v.label)}</button>`).join('');
+['menuList','sideNav'].forEach(id=>{const el=$(id);if(!el)return;el.innerHTML=items;el.querySelectorAll('button').forEach(b=>b.onclick=()=>{closeMenu();go(b.dataset.v)})})}
 function openMenu(){renderMenu();$('menuList').classList.remove('hidden');$('menuBtn').setAttribute('aria-expanded','true')}
 function closeMenu(){$('menuList').classList.add('hidden');$('menuBtn').setAttribute('aria-expanded','false')}
+/** Aplica el perfil que retorna el servidor. Es desa amb la sessió perquè en tornar a entrar no parpellegi el menú. */
+function applyAccess(a){a=a&&a.level?a:{level:'basic',groups:[]};const changed=JSON.stringify(a)!==JSON.stringify(state.access);state.access=a;VIEWS=buildViews();setRoleClasses();renderMenu();
+ try{const sv=store.get();if(sv&&sv.token===state.token){sv.access=a;store.set(sv)}}catch(e){}
+ if(changed&&state.view)go(VIEWS.some(v=>v.id===state.view)?state.view:'meves',true)}
+WIDE.addEventListener('change',()=>{setRoleClasses();if(state.token&&state.view)go(state.view,true)});
 /** Canvia de vista. keep=true: no esborra el formulari (per a «Repetir falta» o «Posar-li una falta»). */
 const VIEW_ALIAS={avisos:'expedient',lleu:'falta'};
-async function go(view,keep){view=VIEW_ALIAS[view]||view;const v=VIEWS.find(x=>x.id===view)||VIEWS[0];state.view=v.id;try{localStorage.setItem(VIEW_KEY,v.id)}catch(e){}
+async function go(view,keep){view=VIEW_ALIAS[view]||view;const v=VIEWS.find(x=>x.id===view)||VIEWS.find(x=>x.id==='meves');state.view=v.id;
 if(location.hash!=='#'+v.id)history.replaceState(null,'','#'+v.id);
-$('menuLabel').textContent=v.label;$('menuIco').textContent=v.ico;
-const sec={falta:'viewForm',meves:'viewMeves',expedient:'viewExpedient',consulta:'viewConsulta'}[v.id];
-['viewForm','viewMeves','viewExpedient','viewConsulta'].forEach(id=>$(id).classList.toggle('hidden',id!==sec));
-if(v.id==='falta')setupForm();
-if(v.id==='meves')renderRecent();
+$('menuLabel').textContent=v.label;$('menuIco').textContent=v.ico;renderMenu();
+const dual=isDual(),sec={falta:'viewForm',meves:'viewMeves',expedient:'viewExpedient',consulta:'viewConsulta'}[v.id];
+['viewForm','viewMeves','viewExpedient','viewConsulta'].forEach(id=>$(id).classList.toggle('hidden',dual?!['viewForm','viewMeves'].includes(id):id!==sec));
+if(v.id==='falta'||dual)setupForm();
+if(v.id==='meves'||dual)renderRecent();
+if(dual&&v.id==='falta'&&keep)$('viewForm').scrollIntoView({behavior:'smooth',block:'start'});
 if(['expedient','consulta'].includes(v.id)){if(!(await ensureAll()))return;if(state.view!==v.id)return;
  if(v.id==='expedient')Exp.render();if(v.id==='consulta')Consulta.show()}}
 
@@ -616,14 +653,14 @@ const studentFaults=id=>(state.all?.faults||[]).filter(f=>f.studentId===id).sort
 // les faltes i l'historial d'avisos; al costat del nom hi ha els tres botons d'avís.
 const Exp={sel:'',openGroup:'',
  counts(){const c={};(state.all?.faults||[]).forEach(f=>{c[f.studentId]=(c[f.studentId]||0)+1});return c},
- render(){const gs=[...new Set(state.students.map(tgOf))].filter(Boolean).sort(classSort),cur=$('xGroup').value;
+ render(){const pool=state.students.filter(s=>inMine(tgOf(s))),gs=[...new Set(pool.map(tgOf))].filter(Boolean).sort(classSort),cur=$('xGroup').value;$('xGroup').classList.toggle('hidden',gs.length<2);
   if($('xGroup').options.length!==gs.length+1)$('xGroup').innerHTML='<option value="">Tots els grups</option>'+gs.map(g=>`<option>${html(g)}</option>`).join('');$('xGroup').value=gs.includes(cur)?cur:'';
   const q=norm($('xSearch').value),g=$('xGroup').value,onlyF=$('xOnly').checked,onlyA=$('xOnlyAv').checked,cnt=this.counts();
-  const list=state.students.filter(s=>(!g||tgOf(s)===g)&&(!q||norm(s.name+' '+firstLastName(s.name)+' '+tgOf(s)).includes(q))&&(!onlyF||cnt[s.id])&&(!onlyA||avisOf(s.id)))
+  const list=pool.filter(s=>(!g||tgOf(s)===g)&&(!q||norm(s.name+' '+firstLastName(s.name)+' '+tgOf(s)).includes(q))&&(!onlyF||cnt[s.id])&&(!onlyA||avisOf(s.id)))
    .sort((a,b)=>classSort(tgOf(a),tgOf(b))||a.name.localeCompare(b.name,'ca'));
   // Sense cerca ni grup triat: una targeta per nivell (amb el seu color) i, a dins, una rajola per grup.
   // En clicar una rajola s'obre la llista d'aquell grup a sota. Amb cerca o grup triat: llista directa per grups.
-  const auto=!!(q||g),by=new Map();list.forEach(s=>{const t=tgOf(s);if(!by.has(t))by.set(t,[]);by.get(t).push(s)});
+  const auto=!!(q||g)||gs.length===1,by=new Map();list.forEach(s=>{const t=tgOf(s);if(!by.has(t))by.set(t,[]);by.get(t).push(s)});
   const lvOf=t=>{const m=String(t).match(/^(\d\S*\s+(?:ESO|BATX\S*))\s*(.*)$/i);return m?{lv:m[1],short:m[2]||m[1]}:{lv:'Altres',short:t}};
   const lvCol=t=>{const m=String(t).match(/^(\d)\S*\s+(ESO|BATX)/i);return (typeof COURSE_COLORS!=='undefined'&&m&&COURSE_COLORS[(m[2].toUpperCase()==='ESO'?'eso':'batx')+m[1]])||'#5d7a74'};
   const stats=ss=>({n:ss.length,f:ss.filter(s=>cnt[s.id]).length,a:ss.filter(s=>avisOf(s.id)).length});
@@ -681,7 +718,7 @@ const APP=window.APP;
 const state={by:'group',period:'week',offset:0,sort:'alpha',open:new Set(),openSub:{},busy:false,pick:{tab:'people',groups:[],people:[],off:new Set()},sumWeek:'this'};
 function setBusy(v){state.busy=v;['pdfBtn','sendBtn','doSend','doSum','mailBtn','weeklyBtn'].forEach(id=>{if($(id))$(id).disabled=v})}
 const showLogin=m=>authFail(m);
-async function makeWeekly(){if(state.busy)return;setBusy(true);loading('Creant el resum setmanal al Drive…');try{const r=await call('weeklyDoc',APP.token);warning('');$('globalAlert').innerHTML=`S'ha creat <a href="${html(r.url)}" target="_blank" rel="noopener">${html(r.name)}</a> a la carpeta «Resum Setmanal», amb ${r.faults} faltes (del ${html(dayCat(r.from))} al ${html(dayCat(r.to))}).`;$('globalAlert').className='banner'}catch(e){isAuthErr(e.message)?authFail(e.message):warning(e.message,true)}finally{setBusy(false);loading(false)}}
+async function makeWeekly(){if(state.busy)return;setBusy(true);loading('Creant el resum setmanal al Drive…');try{const r=await call('weeklyDoc',APP.token);warning('');$('globalAlert').innerHTML=`S'ha creat <a href="${html(r.url)}" target="_blank" rel="noopener">${html(r.name)}</a> a la carpeta «Històrics», amb ${r.faults} faltes (del ${html(dayCat(r.from))} al ${html(dayCat(r.to))}).`;$('globalAlert').className='banner'}catch(e){isAuthErr(e.message)?authFail(e.message):warning(e.message,true)}finally{setBusy(false);loading(false)}}
 const gkey=s=>norm(s).replace(/\s+/g,' ').replace(/\b4r\b/g,'4t').replace(/\b(batxillerat|bach|btx)\b/g,'batx');
 const firstLast=n=>{const p=String(n||'').split(',');return p.length>=2?(p.slice(1).join(',').trim()+' '+p[0].trim()).trim():String(n||'')};
 const MONTHS=['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];
@@ -718,7 +755,7 @@ const rows=[...m.values()];const s=state.sort,by=(a,b)=>String(a.name).localeCom
 const cls=(a,b)=>LEVEL_ORDER(levelOf(a))-LEVEL_ORDER(levelOf(b))||gkey(a).localeCompare(gkey(b),'ca',{numeric:true});
 const alpha=state.by==='group'?(a,b)=>cls(a.name,b.name):state.by==='student'?(a,b)=>cls(a.group,b.group)||by(a,b):by;
 rows.sort({total:(a,b)=>b.total-a.total||by(a,b),totalAsc:(a,b)=>a.total-b.total||by(a,b),falta:(a,b)=>b.falta-a.falta||b.total-a.total||by(a,b),lleu:(a,b)=>b.lleu-a.lleu||b.total-a.total||by(a,b),people:(a,b)=>b.people.size-a.people.size||b.total-a.total,last:(a,b)=>b.last.localeCompare(a.last)||b.total-a.total,alpha,group:(a,b)=>cls(a.group,b.group)||by(a,b)}[s]||alpha);return rows}
-function columns(){const c=[{k:'name',h:BY[state.by].name}];if(state.by==='student')c.push({k:'group',h:'Grup'});c.push({k:'total',h:'Total',n:1},{k:'lleu',h:'Lleus',n:1},{k:'falta',h:'Faltes',n:1});
+function columns(){const c=[{k:'name',h:BY[state.by].name}];const acc=APP.all.access||{};if(state.by==='student'&&!(acc.level==='tutor'&&(acc.groups||[]).length<2))c.push({k:'group',h:'Grup'});c.push({k:'total',h:'Total',n:1},{k:'lleu',h:'Lleus',n:1},{k:'falta',h:'Faltes',n:1});
 if(state.by!=='student')c.push({k:'people',h:state.by==='teacher'?'Alumnes diferents':'Alumnes',n:1});c.push({k:'last',h:'Darrera',n:1,sm:1});return c}
 const COLSORT={name:'alpha',group:'group',total:'total',lleu:'lleu',falta:'falta',people:'people',last:'last'};
 
@@ -827,11 +864,17 @@ $('pkClear').onclick=()=>{state.pick.groups=[];state.pick.people=[];state.pick.o
 $('mailBtn').onclick=openSum;$('weeklyBtn').onclick=makeWeekly;$('closeSum').onclick=closeSum;$('cancelSum').onclick=closeSum;$('sumModal').onclick=e=>{if(e.target===$('sumModal'))closeSum()};$('doSum').onclick=sendSum;
 document.querySelectorAll('#sumWeek button').forEach(b=>b.onclick=()=>{state.sumWeek=b.dataset.v;previewSum()});['sumMentors','sumEmpty'].forEach(id=>$(id).onchange=previewSum);
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('pickModal').classList.contains('hidden'))closePicker();else if(!$('sumModal').classList.contains('hidden'))closeSum()});
-function show(){fillLevels();['sendBtn','mailBtn','weeklyBtn'].forEach(id=>$(id).classList.toggle('hidden',!APP.all.canSend));render()}
+// Un tutor només rep dades dels seus grups: s'amaguen l'agrupació per grups, el filtre de nivell i les opcions de convivència.
+function show(){const lv=(APP.all.access||{}).level,tutor=lv==='tutor';
+ const gb=document.querySelector('#groupSeg [data-v="group"]');if(gb)gb.classList.toggle('hidden',tutor);
+ if(tutor&&state.by==='group'){state.by='student';document.querySelectorAll('#groupSeg button').forEach(b=>b.classList.toggle('selected',b.dataset.v==='student'))}
+ $('fLevel').classList.toggle('hidden',tutor);if(tutor)$('fLevel').value='';
+ fillLevels();$('sendBtn').classList.toggle('hidden',!APP.all.canSend);['mailBtn','weeklyBtn'].forEach(id=>$(id).classList.toggle('hidden',lv!=='full'));render()}
 return {show,render,openPdf};
 })();
 
-function initialView(){const h=VIEW_ALIAS[location.hash.slice(1)]||location.hash.slice(1);if(VIEWS.some(v=>v.id===h))return h;try{const s=localStorage.getItem(VIEW_KEY);if(VIEWS.some(v=>v.id===s))return s}catch(e){}return 'falta'}
+// Cada vegada que s'entra a la pàgina s'obre «Les meves faltes».
+function initialView(){return 'meves'}
 // ===== ESDEVENIMENTS =====
 $('menuBtn').onclick=e=>{e.stopPropagation();$('menuList').classList.contains('hidden')?openMenu():closeMenu()};
 document.addEventListener('click',e=>{if(!e.target.closest('.mainnav'))closeMenu()});
